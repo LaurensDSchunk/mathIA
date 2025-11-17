@@ -1,0 +1,19 @@
+{
+  "name": "mathia",
+  "module": "src/index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "run": "bun src/index.ts",
+    "migrate": "sqlite3 database/db.sqlite < database/schema.sql"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.3"
+  }
+}
