@@ -53,7 +53,7 @@ export abstract class RankingAlgorithm {
     console.log("Algorithm: " + this.name)
     console.log("Min accuracy: ", Math.round(minAccuracy * 1000) / 10 + "%")
     console.log("Max accuracy: ", Math.round(maxAccuracy * 1000) / 10 + "%")
-    console.log("Accuracy: ", Math.round((totalCorrect / totalCount) * 1000) / 10 + "%")
+    console.log("Accuracy: ", Math.round((totalCorrect / totalCount) * 1000) / 10 + "%\n")
     return totalCorrect / totalCount;
   }
 }

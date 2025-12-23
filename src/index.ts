@@ -2,15 +2,9 @@ import { BasicAverage } from "./algos/basicAverage";
 import { FilteredAverage } from "./algos/filteredAverage";
 import { Massey } from "./algos/massey";
 import { LimitedMassey } from "./algos/limitedMassey";
-import {
-  getEvents,
-  getMatchesForTeamInEvent,
-  getMatchesInEvent,
-  getTeamsInEvent,
-} from "./db";
-import { loadDataFromEvent } from "./tba";
 
 /*
+// Fills the database
 const events = [
   "2025arc",
   "2025cur",
@@ -43,7 +37,11 @@ events.forEach(async (eventKey) => {
 });
 */
 
-//console.log(getEvents());
+const models = [
+  new BasicAverage(),
+  new FilteredAverage(),
+  new Massey(),
+  new LimitedMassey()
+] 
 
-const algo = new LimitedMassey(17);
-algo.calculateAccuracy();
+models.forEach(model => model.calculateAccuracy());

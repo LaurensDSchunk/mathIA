@@ -1,15 +1,2 @@
-# mathia
-
-To install dependencies:
-
-```bash
-bun install
-```
-
-To run:
-
-```bash
-bun run index.ts
-```
-
-This project was created using `bun init` in bun v1.3.1. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+# Math IA
+My program for data analysis for my IB SL Analysis & Approaches IA.

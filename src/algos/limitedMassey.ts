@@ -5,12 +5,7 @@ import type { Match, TeamRanking } from "../types";
 export class LimitedMassey extends RankingAlgorithm {
   name = "Limited Massey";
   description = "Uses massey ranking method";
-  MAX_DIFF: number;
-
-  constructor(maxDiff: number) {
-    super();
-    this.MAX_DIFF = maxDiff;
-  }
+  MAX_DIFF = 16;
 
   calculateRankings(matches: Match[], teams: string[]): TeamRanking[] {
     const M = Array.from({ length: matches.length + 1 }, () =>
@@ -36,7 +31,8 @@ export class LimitedMassey extends RankingAlgorithm {
         M[m]![getTeamIndex(team)] = -1;
       }
 
-      p[m] = Math.max(Math.min(match.redScore - match.blueScore, this.MAX_DIFF), -this.MAX_DIFF);
+      // Limits the diff
+      p[m] = Math.max(Math.min(match.redScore - match.blueScore, this.MAX_DIFF), -this.MAX_DIFF); 
     }
 
     const MT = transpose(M);
