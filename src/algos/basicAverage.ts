@@ -20,7 +20,7 @@ export class BasicAverage extends RankingAlgorithm {
         total += allianceScore;
         count++;
       }
-
+      
       teamResults.push({teamKey: team, score: total / count});
     }
 

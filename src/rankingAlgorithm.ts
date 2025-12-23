@@ -16,11 +16,13 @@ export abstract class RankingAlgorithm {
     const events = getEvents();
     let totalCorrect = 0;
     let totalCount = 0;
+    let maxAccuracy = 0;
+    let minAccuracy = 1;
 
     for (const event of events) {
       const matches = getEliminationResultsInEvent(event);
       const rankings = this.calculateRankings(
-        getMatchesInEvent(event),
+        getMatchesInEvent(event).filter(m => m.compLevel === "qm"), // Only feed in qualifying match
         getTeamsInEvent(event)
       ).sort((a, b) => a.rank - b.rank);
 
@@ -41,12 +43,17 @@ export abstract class RankingAlgorithm {
         count++;
       }
 
-      console.log(`${event} accuracy: ${correct / count}`);
+      maxAccuracy = Math.max(maxAccuracy, correct / count);
+      minAccuracy = Math.min(minAccuracy, correct / count);
 
       totalCorrect += correct;
       totalCount += count;
     }
 
+    console.log("Algorithm: " + this.name)
+    console.log("Min accuracy: ", Math.round(minAccuracy * 1000) / 10 + "%")
+    console.log("Max accuracy: ", Math.round(maxAccuracy * 1000) / 10 + "%")
+    console.log("Accuracy: ", Math.round((totalCorrect / totalCount) * 1000) / 10 + "%")
     return totalCorrect / totalCount;
   }
 }
